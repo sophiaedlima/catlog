@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Alert, View } from 'react-native';
+import { Alert, Text, View } from 'react-native';
 import { Avatar, Botao, Campo, estilos, Nota, Opcoes, SeletorData, Tela } from '../componentes/Interface';
 import { ErroDePermissao, escolherDaGaleria, tirarFoto } from '../dados/dispositivo';
 import { PropsTela } from '../navegacao/rotas';
@@ -57,11 +57,15 @@ export function GatoFormTela({ route, navigation }: PropsTela<'GatoForm'>) {
 
   return (
     <Tela>
+      <Text style={estilos.rotuloCampo}>Foto (opcional)</Text>
+      <Text style={[estilos.info, { marginTop: 0, marginBottom: 10 }]}>
+        Você pode salvar sem foto e colocar depois. Tire uma agora com a câmera ou escolha uma que já está no celular.
+      </Text>
       <View style={[estilos.centro, { marginBottom: 8 }]}>
         <Avatar nome={nome || '?'} fotoUrl={fotoLocal ?? fotoUrl} tamanho={96} />
       </View>
-      <Botao titulo="Tirar foto" variante="secundario" aoTocar={() => pegarFoto(tirarFoto)} />
-      <Botao titulo="Escolher da galeria" variante="secundario" aoTocar={() => pegarFoto(escolherDaGaleria)} />
+      <Botao titulo="Tirar foto" variante="secundario" dica="Abre a câmera para fotografar o gato" aoTocar={() => pegarFoto(tirarFoto)} />
+      <Botao titulo="Escolher da galeria" variante="secundario" dica="Abre as fotos salvas no celular para escolher uma" aoTocar={() => pegarFoto(escolherDaGaleria)} />
       <View style={{ height: 16 }} />
       <Campo rotulo="Nome" value={nome} onChangeText={setNome} />
       <Campo rotulo="Raça (opcional)" value={raca} onChangeText={setRaca} placeholder="SRD, Siamês..." />
