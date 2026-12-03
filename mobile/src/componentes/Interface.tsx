@@ -120,23 +120,46 @@ export function Campo({
   ...props
 }: TextInputProps & { rotulo: string; erro?: string | null }) {
   const [focado, setFocado] = useState(false);
+  // Campo de senha: botão para ver o que está sendo digitado e conferir antes de enviar.
+  const ehSenha = !!props.secureTextEntry;
+  const [senhaVisivel, setSenhaVisivel] = useState(false);
   return (
     <View style={estilos.campo}>
       <Text style={estilos.rotuloCampo}>{rotulo}</Text>
-      <TextInput
-        accessibilityLabel={rotulo}
-        placeholderTextColor={cores.tintaSuave}
-        {...props}
-        onFocus={(e) => {
-          setFocado(true);
-          props.onFocus?.(e);
-        }}
-        onBlur={(e) => {
-          setFocado(false);
-          props.onBlur?.(e);
-        }}
-        style={[estilos.entrada, props.multiline && estilos.entradaLonga, focado && { borderColor: cores.amarelo }, erro ? { borderColor: cores.vermelho } : null]}
-      />
+      <View>
+        <TextInput
+          accessibilityLabel={rotulo}
+          placeholderTextColor={cores.tintaSuave}
+          {...props}
+          secureTextEntry={ehSenha && !senhaVisivel}
+          onFocus={(e) => {
+            setFocado(true);
+            props.onFocus?.(e);
+          }}
+          onBlur={(e) => {
+            setFocado(false);
+            props.onBlur?.(e);
+          }}
+          style={[
+            estilos.entrada,
+            props.multiline && estilos.entradaLonga,
+            ehSenha && estilos.entradaSenha,
+            focado && { borderColor: cores.amarelo },
+            erro ? { borderColor: cores.vermelho } : null,
+          ]}
+        />
+        {ehSenha ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={senhaVisivel ? 'Ocultar senha' : 'Mostrar senha'}
+            onPress={() => setSenhaVisivel((v) => !v)}
+            hitSlop={8}
+            style={estilos.botaoSenha}
+          >
+            <Text style={estilos.textoBotaoSenha}>{senhaVisivel ? 'Ocultar' : 'Mostrar'}</Text>
+          </Pressable>
+        ) : null}
+      </View>
       {erro ? <Text style={estilos.erroCampo}>{erro}</Text> : null}
     </View>
   );
@@ -466,6 +489,18 @@ export const estilos = StyleSheet.create({
     justifyContent: 'center',
   },
   entradaLonga: { minHeight: 90, textAlignVertical: 'top' },
+  entradaSenha: { paddingRight: 92 },
+  botaoSenha: {
+    position: 'absolute',
+    right: 4,
+    top: 0,
+    bottom: 0,
+    minWidth: ALTURA_MINIMA_TOQUE,
+    paddingHorizontal: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  textoBotaoSenha: { fontSize: 15, fontWeight: '700', color: cores.tinta, textDecorationLine: 'underline' },
   textoEntrada: { fontSize: 16, color: cores.tinta },
   erroCampo: { color: cores.vermelho, fontSize: 14, marginTop: 4 },
   opcoes: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
