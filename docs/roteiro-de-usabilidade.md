@@ -160,4 +160,4 @@ Em vez de responder às 10 afirmações, cada participante apontou a afirmação
 
 **Conclusão**
 
-Todos os participantes entenderam rapidamente o propósito do aplicativo e concluíram as tarefas dos dois perfis. O único ponto de dificuldade apareceu com o participante mais velho, na escolha da foto do gato, e foi registrado como D13 em `docs/roteiro-de-testes.md`.
+Todos os participantes entenderam rapidamente o propósito do aplicativo e concluíram as tarefas dos dois perfis. O único ponto de dificuldade apareceu com o participante mais velho, na escolha da foto do gato, e foi registrado como D13 em `docs/roteiro-de-testes.md`. A correção foi feita depois do congelamento de escopo por ser só de texto na tela, sem mudar regras nem fluxos.
