@@ -1,15 +1,41 @@
 import * as SQLite from 'expo-sqlite';
 
 /** Cópia local dos dados (R5, RNF04) e fila das ações feitas sem internet. */
-let banco: SQLite.SQLiteDatabase | null = null;
+let abertura: Promise<SQLite.SQLiteDatabase> | null = null;
+let filaDeTransacoes: Promise<unknown> = Promise.resolve();
 
-export async function abrirBanco(): Promise<SQLite.SQLiteDatabase> {
-  if (banco) {
-    return banco;
+/**
+ * Abre o banco uma vez só. Guardar a promessa (e não o banco já aberto) evita que duas telas abrindo juntas
+ * criem duas conexões, que travam uma à outra (D12).
+ */
+export function abrirBanco(): Promise<SQLite.SQLiteDatabase> {
+  if (!abertura) {
+    abertura = criarBanco().catch((erro) => {
+      abertura = null;
+      throw erro;
+    });
   }
+  return abertura;
+}
+
+/**
+ * Roda uma transação na mesma conexão, uma de cada vez. A transação exclusiva do expo-sqlite abria uma
+ * segunda conexão, que dava "database is locked" quando outra tela gravava ao mesmo tempo (D12).
+ */
+function emTransacao(acao: (db: SQLite.SQLiteDatabase) => Promise<void>): Promise<void> {
+  const vez = filaDeTransacoes.then(async () => {
+    const db = await abrirBanco();
+    await db.withTransactionAsync(() => acao(db));
+  });
+  filaDeTransacoes = vez.catch(() => undefined);
+  return vez;
+}
+
+async function criarBanco(): Promise<SQLite.SQLiteDatabase> {
   const aberto = await SQLite.openDatabaseAsync('catlog.db');
   await aberto.execAsync(`
     PRAGMA journal_mode = WAL;
+    PRAGMA busy_timeout = 5000;
     CREATE TABLE IF NOT EXISTS gato (id INTEGER PRIMARY KEY, dados TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS item_saude (id INTEGER PRIMARY KEY, gato_id INTEGER NOT NULL, dados TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS registro_peso (id INTEGER PRIMARY KEY, gato_id INTEGER NOT NULL, dados TEXT NOT NULL);
@@ -24,7 +50,6 @@ export async function abrirBanco(): Promise<SQLite.SQLiteDatabase> {
       criada_em TEXT NOT NULL
     );
   `);
-  banco = aberto;
   return aberto;
 }
 
@@ -43,8 +68,7 @@ export async function substituirLinhas(
   tabela: 'gato',
   linhas: { id: number; dados: unknown }[],
 ): Promise<void> {
-  const db = await abrirBanco();
-  await db.withExclusiveTransactionAsync(async (transacao) => {
+  await emTransacao(async (transacao) => {
     await transacao.runAsync(`DELETE FROM ${tabela}`);
     for (const linha of linhas) {
       await transacao.runAsync(`INSERT INTO ${tabela} (id, dados) VALUES (?, ?)`, linha.id, JSON.stringify(linha.dados));
@@ -63,8 +87,7 @@ export async function substituirDoGato(
   gatoId: number,
   linhas: { id: number }[],
 ): Promise<void> {
-  const db = await abrirBanco();
-  await db.withExclusiveTransactionAsync(async (transacao) => {
+  await emTransacao(async (transacao) => {
     await transacao.runAsync(`DELETE FROM ${tabela} WHERE gato_id = ?`, gatoId);
     for (const linha of linhas) {
       await transacao.runAsync(
