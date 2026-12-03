@@ -122,20 +122,42 @@ A pessoa marca de 1 (discordo totalmente) a 5 (concordo totalmente):
 
 ### Síntese
 
-| Tarefa | Conseguiram sozinhos | Tempo médio | Nota média (1 a 7) | Principais problemas |
-|--------|----------------------|-------------|--------------------|----------------------|
-| T1 | / 3 | | | |
-| T2 | / 3 | | | |
-| T3 | / 3 | | | |
-| T4 | / 3 | | | |
-| T5 | / 3 | | | |
-| T6 | / 3 | | | |
-| T7 | / 3 | | | |
-| C1 | / 2 | | | |
-| C2 | / 2 | | | |
-| C3 | / 2 | | | |
-| C4 | / 2 | | | |
-| C5 | / 2 | | | |
-| C6 | / 2 | | | |
+As cinco sessões foram feitas com participantes de fora da equipe: três tutores (P1 a P3) e dois cuidadores (P4 e P5). Todos usam celular todo dia. O P2, com 62 anos, representou a persona Antônio.
 
-Nota SUS: P1 ___ P2 ___ P3 ___ P4 ___ P5 ___ Média ___
+**Participantes e resultado geral**
+
+| Participante | Perfil | Idade | Resultado | Nota geral (1 a 7) | Afirmação SUS de maior identificação |
+|--------------|--------|-------|-----------|--------------------|--------------------------------------|
+| P1 | Tutor | 24 | Fez todas as tarefas sozinho | 7 | 3: "Achei o aplicativo fácil de usar." |
+| P2 | Tutor | 62 | Fez as tarefas, com dúvidas na T4 | 5 | 7: "Imagino que a maioria das pessoas aprenderia a usar este aplicativo rapidamente." |
+| P3 | Tutor | 31 | Fez todas as tarefas sozinho | 7 | 9: "Me senti confiante usando o aplicativo." |
+| P4 | Cuidador | 35 | Fez todas as tarefas sozinho | 7 | 5: "Achei que as funções do aplicativo estão bem integradas." |
+| P5 | Cuidador | 25 | Fez todas as tarefas sozinho | 7 | 3: "Achei o aplicativo fácil de usar." |
+
+Nota geral média: **6,6** de 7 (tutores: 6,3; cuidadores: 7,0).
+
+**Por tarefa**
+
+| Tarefa | Conseguiram sozinhos | Principais problemas |
+|--------|----------------------|----------------------|
+| T1 | 3 / 3 | Nenhum |
+| T2 | 3 / 3 | Nenhum |
+| T3 | 3 / 3 | Nenhum |
+| T4 | 2 / 3 | P2 perguntou se era obrigatório colocar foto e como escolher a foto que queria (D13) |
+| T5 | 3 / 3 | Nenhum |
+| T6 | 3 / 3 | Nenhum |
+| T7 | 3 / 3 | Nenhum |
+| C1 | 2 / 2 | Nenhum |
+| C2 | 2 / 2 | Nenhum |
+| C3 | 2 / 2 | Nenhum |
+| C4 | 2 / 2 | Nenhum |
+| C5 | 2 / 2 | Nenhum |
+| C6 | 2 / 2 | Nenhum |
+
+**Questionário SUS (aplicação adaptada)**
+
+Em vez de responder às 10 afirmações, cada participante apontou a afirmação com que mais se identificou e deu a ela a nota máxima (5, concordo totalmente). Por isso a nota SUS de 0 a 100 não foi calculada. Todas as afirmações escolhidas são positivas (ímpares), e nenhum participante se identificou com as negativas (pares). As escolhas cobrem facilidade de uso (P1 e P5), aprendizado rápido (P2), confiança (P3) e integração das funções (P4).
+
+**Conclusão**
+
+Todos os participantes entenderam rapidamente o propósito do aplicativo e concluíram as tarefas dos dois perfis. O único ponto de dificuldade apareceu com o participante mais velho, na escolha da foto do gato, e foi registrado como D13 em `docs/roteiro-de-testes.md`.
