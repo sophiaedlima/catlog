@@ -146,7 +146,7 @@ O protótipo das telas do tutor é o arquivo `PI2026-2_Catlog_Prototipo.html`, n
 
 ## Situação do projeto
 
-Versão beta concluída e testada no emulador (roteiro de testes funcionais). Em andamento: sessões de usabilidade e relatório técnico final.
+Versão beta concluída e testada no emulador (roteiro de testes funcionais). Sessões de usabilidade concluídas com 5 participantes de fora da equipe: todos concluíram as tarefas e a nota geral média foi 6,6 de 7 (síntese em `docs/roteiro-de-usabilidade.md`). Em andamento: relatório técnico final.
 
 ## Licença
 
